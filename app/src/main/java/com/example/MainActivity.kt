@@ -12,12 +12,16 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import com.example.data.CatalogDataSource
 import com.example.ui.MainFeatureShell
 import com.example.ui.auth.AuthScreen
+import com.example.ui.screens.HomeScreen
 import com.example.ui.theme.RawnaqTheme
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
 
@@ -37,6 +41,18 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun AppContent() {
+    val context = LocalContext.current
+    // Without google-services.json Firebase is never initialized, and touching
+    // Firebase.auth would crash the app on launch. In that case show the
+    // storefront in guest preview mode using the built-in catalog instead.
+    val firebaseReady = remember(context) {
+        FirebaseApp.getApps(context).isNotEmpty()
+    }
+    if (!firebaseReady) {
+        GuestPreviewContent()
+        return
+    }
+
     var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
 
     DisposableEffect(Unit) {
@@ -65,4 +81,29 @@ fun AppContent() {
             )
         }
     }
+}
+
+@Composable
+private fun GuestPreviewContent() {
+    var favoriteIds by remember { mutableStateOf<Set<String>>(emptySet()) }
+    HomeScreen(
+        products = CatalogDataSource.products,
+        categories = CatalogDataSource.defaultCategories,
+        favoriteIds = favoriteIds,
+        customerName = "ضيفة رونق",
+        isAdmin = false,
+        onOpenDashboardClick = {},
+        onCategoryClick = {},
+        onExploreAllClick = {},
+        onProductClick = {},
+        onToggleFavorite = { product ->
+            favoriteIds = if (product.id in favoriteIds) {
+                favoriteIds - product.id
+            } else {
+                favoriteIds + product.id
+            }
+        },
+        onQuickAddToCart = {},
+        onApplyPromoClick = {}
+    )
 }
