@@ -25,8 +25,7 @@ jobs:
             if [ -n "$GOOGLE_SERVICES_JSON" ]; then
               printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
             else
-              echo "ERROR: app/google-services.json is missing. Add it via GitHub Secret GOOGLE_SERVICES_JSON or upload it to app/google-services.json."
-              exit 1
+              echo "WARNING: app/google-services.json is missing and GitHub Secret GOOGLE_SERVICES_JSON is not set. Continuing the build without it (missingGoogleServicesStrategy = WARN); Firebase features in the app may not work until the real google-services.json is added via the GOOGLE_SERVICES_JSON secret or uploaded to app/google-services.json."
             fi
           fi
 
