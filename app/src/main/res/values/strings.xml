@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">رونق</string>
+    <string name="brand_tagline">متجر الأزياء والمكياج والعناية في مصر</string>
+    <string name="auth_welcome_title">أهلاً بكِ في متجر رونق مصر</string>
+    <string name="auth_welcome_subtitle">تسوّقي أرقى الملابس الجاهزة، المكياج الفاخر، أدوات التجميل ومنتجات الصحة والعناية مع شحن لجميع محافظات مصر.</string>
+    <string name="sign_in_google">تسجيل الدخول عبر Google</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_catalog">الأقسام</string>
+    <string name="nav_favorites">المفضلة</string>
+    <string name="nav_cart">الحقيبة</string>
+    <string name="nav_account">حسابي</string>
+    <string name="search_hint">ابحثي عن فستان، روج، سيروم...</string>
+    <string name="currency_sar">ج.م</string>
+    <string name="add_to_bag">أضف إلى الحقيبة</string>
+    <string name="checkout_cta">إتمام الطلب</string>
+    <string name="empty_cart_title">حقيبة التسوق فارغة</string>
+    <string name="empty_cart_subtitle">اكتشفي تشكيلتنا المختارة من الأزياء والمكياج والعناية بالصحة.</string>
+    <string name="empty_favorites_title">قائمة المفضلة فارغة</string>
+    <string name="empty_favorites_subtitle">اضغطي على أيقونة القلب لحفظ المنتجات التي تعجبك والعودة إليها لاحقاً.</string>
+    <string name="empty_orders_title">لا توجد طلبات سابقة</string>
+    <string name="empty_orders_subtitle">ستظهر هنا جميع طلباتك وحالة توصيلها فور إتمام أول عملية شراء.</string>
+</resources>

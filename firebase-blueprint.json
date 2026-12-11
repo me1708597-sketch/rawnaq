@@ -1,0 +1,220 @@
+{
+  "entities": {
+    "StoreCategory": {
+      "title": "StoreCategory",
+      "description": "Store category/department managed from the Admin Dashboard",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Arabic category name" },
+        "subtitle": { "type": "string", "description": "Short Arabic description for the category" },
+        "accentHex": { "type": "integer", "description": "Accent ARGB color integer" },
+        "imageBase64": { "type": "string", "description": "Optional compressed JPEG Base64 uploaded via Photo Picker" },
+        "sortOrder": { "type": "integer", "description": "Display ordering index" },
+        "active": { "type": "boolean", "description": "Whether visible in the store" },
+        "createdBy": { "type": "string", "description": "Admin UID that created the category" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update" }
+      },
+      "required": [
+        "title",
+        "subtitle",
+        "accentHex",
+        "sortOrder",
+        "active",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreProduct": {
+      "title": "StoreProduct",
+      "description": "Cloud-managed store product added or customized from the Admin Dashboard",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Arabic product name" },
+        "brand": { "type": "string", "description": "Brand or fashion house name" },
+        "category": {
+          "type": "string",
+          "description": "Store department/category ID"
+        },
+        "price": { "type": "number", "description": "Current selling price in EGP" },
+        "originalPrice": { "type": "number", "description": "Optional pre-discount price in EGP" },
+        "rating": { "type": "number", "description": "Average rating (0..5)" },
+        "reviewCount": { "type": "integer", "description": "Number of customer reviews" },
+        "badge": { "type": "string", "description": "Optional promotional badge" },
+        "description": { "type": "string", "description": "Product description" },
+        "highlights": { "type": "array", "description": "Key product features" },
+        "variants": { "type": "array", "description": "Selectable sizes, shades, or volumes" },
+        "imageBase64": { "type": "string", "description": "Optional compressed JPEG Base64 uploaded via Photo Picker" },
+        "usageTip": { "type": "string", "description": "Care or usage guidance" },
+        "featured": { "type": "boolean", "description": "Whether featured on Home screen" },
+        "active": { "type": "boolean", "description": "Whether visible to shoppers" },
+        "createdBy": { "type": "string", "description": "Admin UID that created or synced the product" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update" }
+      },
+      "required": [
+        "title",
+        "brand",
+        "category",
+        "price",
+        "rating",
+        "reviewCount",
+        "description",
+        "highlights",
+        "variants",
+        "usageTip",
+        "featured",
+        "active",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized store administrator record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the admin user" },
+        "email": { "type": "string", "description": "Admin email address" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile and saved delivery preferences in Egypt",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the customer" },
+        "displayName": { "type": "string", "description": "Customer display name" },
+        "email": { "type": "string", "description": "Customer email address" },
+        "phone": { "type": "string", "description": "Egyptian mobile number for delivery" },
+        "city": { "type": "string", "description": "Egyptian governorate" },
+        "addressLine": { "type": "string", "description": "Detailed street and apartment address" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on profile creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update" }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Item in the customer's persistent shopping bag",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "productId": { "type": "string", "description": "Catalog product identifier" },
+        "productTitle": { "type": "string", "description": "Localized Arabic product title" },
+        "category": {
+          "type": "string",
+          "description": "Store department/category ID"
+        },
+        "variantLabel": { "type": "string", "description": "Selected size, shade, or volume" },
+        "unitPrice": { "type": "number", "description": "Unit price in EGP at time of selection" },
+        "quantity": { "type": "integer", "description": "Quantity in bag (1..99)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when added" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated" }
+      },
+      "required": ["userId", "productId", "productTitle", "category", "variantLabel", "unitPrice", "quantity", "createdAt", "updatedAt"]
+    },
+    "FavoriteItem": {
+      "title": "FavoriteItem",
+      "description": "Saved wishlist product",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "productId": { "type": "string", "description": "Catalog product identifier" },
+        "productTitle": { "type": "string", "description": "Localized Arabic product title" },
+        "category": {
+          "type": "string",
+          "description": "Store department/category ID"
+        },
+        "unitPrice": { "type": "number", "description": "Catalog unit price in EGP" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when favorited" }
+      },
+      "required": ["userId", "productId", "productTitle", "category", "unitPrice", "createdAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Submitted customer order in Egypt with delivery details and line item summary",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the customer" },
+        "orderNumber": { "type": "string", "description": "Human-readable order code" },
+        "recipientName": { "type": "string", "description": "Recipient full name" },
+        "phone": { "type": "string", "description": "Recipient mobile number" },
+        "city": { "type": "string", "description": "Egyptian governorate" },
+        "addressLine": { "type": "string", "description": "Delivery street address" },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["CASH_ON_DELIVERY", "INSTAPAY_WALLET", "CARD_ON_DELIVERY", "DIGITAL_WALLET"],
+          "description": "Selected payment method"
+        },
+        "promoCode": { "type": "string", "description": "Optional applied promo code" },
+        "subtotal": { "type": "number", "description": "Sum of items in EGP" },
+        "discount": { "type": "number", "description": "Applied promo discount in EGP" },
+        "shippingFee": { "type": "number", "description": "Delivery fee in EGP" },
+        "totalAmount": { "type": "number", "description": "Final order total in EGP" },
+        "itemCount": { "type": "integer", "description": "Total units ordered" },
+        "itemsSummary": { "type": "array", "description": "Bounded summary lines of ordered items" },
+        "status": {
+          "type": "string",
+          "enum": ["CONFIRMED", "PREPARING", "SHIPPED", "DELIVERED", "CANCELLED"],
+          "description": "Order fulfillment status"
+        },
+        "notes": { "type": "string", "description": "Optional delivery notes" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on order creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last status update" }
+      },
+      "required": [
+        "userId",
+        "orderNumber",
+        "recipientName",
+        "phone",
+        "city",
+        "addressLine",
+        "paymentMethod",
+        "subtotal",
+        "discount",
+        "shippingFee",
+        "totalAmount",
+        "itemCount",
+        "itemsSummary",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/StoreCategory" },
+      "description": "Store categories/departments managed by administrators"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/StoreProduct" },
+      "description": "Store catalog products managed by administrators"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Authorized admin UIDs"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer profile and saved delivery address isolated to owner"
+    },
+    "/users/{userId}/cartItems/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Customer persistent shopping bag items"
+    },
+    "/users/{userId}/favorites/{productId}": {
+      "schema": { "$ref": "#/entities/FavoriteItem" },
+      "description": "Customer saved wishlist items"
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Customer placed orders and tracking status"
+    }
+  }
+}
